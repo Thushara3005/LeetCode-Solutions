@@ -29,15 +29,17 @@ public:
         if(n<=11){
             return 11;
         }
-        for(int i=10;;i++){
+        int ans=0;
+        for(int i=10;i<100000;i++){
             string s=to_string(i);
             string rev=s.substr(0,s.size()-1);
             reverse(rev.begin(), rev.end());
             int k=stoi(s+rev);
             if(k>=n && isPrime(k)){
-                return k;
+                ans=k;
+                break;
             }
         }
-
+    return ans;
     }
 };
