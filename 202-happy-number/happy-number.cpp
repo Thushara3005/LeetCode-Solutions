@@ -12,7 +12,6 @@ public:
     }
     bool isHappy(int n) {
         unordered_set<int> s;
-        int sum=0;
         while(n!=1){
             if(s.find(n)!=s.end()){
                 return false;
