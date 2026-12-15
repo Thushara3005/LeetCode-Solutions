@@ -5,7 +5,7 @@ public:
         int l=0,ans=0;
         for(int i=0;i<s.size();i++){
             char x=s[i];
-            while(mp.find(x)!=mp.end() && mp[x]>=l){
+            if(mp.find(x)!=mp.end() && mp[x]>=l){
                 l=mp[x]+1;
             }
             mp[x]=i;
