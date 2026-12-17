@@ -1,28 +1,41 @@
 class Solution {
 public:
     string predictPartyVictory(string senate) {
-        queue<int> r,d;
-        int n=senate.size();
-        for(int i=0;i<senate.size();i++){
-            if(senate[i]=='D'){
-                d.push(i);
+        queue<char> q;
+        int rCount=0,dCount=0,rBan=0,dBan=0;
+        for(auto i:senate){
+            q.push(i);
+            if(i=='D'){
+                dCount++;
             }
             else{
-                r.push(i);
+                rCount++;
             }
         }
-        while(!r.empty() && !d.empty()){
-            int a=d.front();
-            d.pop();
-            int b=r.front();
-            r.pop();
-            if(a<b){
-                d.push(a+n);
+        while(rCount>0 && dCount>0){
+            char x=q.front();
+            q.pop();
+            if(x=='R'){
+                if(rBan>0){
+                    rBan--;
+                    rCount--;
+                }
+                else{
+                    dBan++;
+                    q.push(x);
+                }
             }
             else{
-                r.push(b+n);
+                if(dBan>0){
+                    dBan--;
+                    dCount--;
+                }
+                else{
+                    rBan++;
+                    q.push(x);
+                }
             }
         }
-        return d.empty() ? "Radiant": "Dire";
+        return rCount>0 ? "Radiant" : "Dire";
     }
 };
