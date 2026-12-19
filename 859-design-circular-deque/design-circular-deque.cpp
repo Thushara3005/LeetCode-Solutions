@@ -1,14 +1,14 @@
 class MyCircularDeque {
-    vector<int> arr;
-    int capacity;
+    vector<int>arr;
     int front;
+    int capacity;
     int size;
 public:
     MyCircularDeque(int k) {
         arr.resize(k);
         capacity=k;
-        size=0;
         front=0;
+        size=0;
     }
     
     bool insertFront(int value) {
@@ -26,8 +26,8 @@ public:
             return false;
         }
         int x=(front+size)%capacity;
-        arr[x]=value;
         size++;
+        arr[x]=value;
         return true;
     }
     
