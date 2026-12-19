@@ -1,12 +1,12 @@
 class Solution {
 public:
     int timeRequiredToBuy(vector<int>& tickets, int k) {
-        int n=tickets.size();
         queue<int> q;
-        for(int i=0;i<tickets.size();i++){
+        int ans=0;
+        int n=tickets.size();
+        for(int i=0;i<n;i++){
             q.push(i);
         }
-        int ans=0;
         while(!q.empty()){
             int x=q.front();
             q.pop();
@@ -15,7 +15,7 @@ public:
             if(tickets[x]>0){
                 q.push(x);
             }
-            if(k==x && tickets[x]==0){
+            if(x==k && tickets[x]==0){
                 return ans;
             }
         }
