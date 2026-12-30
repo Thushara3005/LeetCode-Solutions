@@ -1,24 +1,29 @@
 class Solution {
 public:
+
+    bool vowels(char s){
+        if(s=='a' || s=='e' ||s=='i' || s=='o' || s=='u'){
+            return true;
+        }
+        return false;
+    }
     int maxVowels(string s, int k) {
-        queue<char> q;
-        int ans=0, count=0;
-        for(int i=0;i<s.size();i++){
-            q.push(s[i]);
-            if(s[i]=='a' || s[i]=='e'|| s[i]=='i' || s[i] =='o' || s[i]=='u'){
-                count++;
-            } 
-            if(q.size()>k){
-                char k=q.front();
-                q.pop();
-                if(k=='a' || k=='e'|| k=='i' || k=='o' || k=='u'){
-                    count--;
-                } 
-            }
-            if(q.size()==k){
-                ans=max(ans,count);
+        int sum=0;
+        for(int i=0;i<k;i++){
+            if(vowels(s[i])){
+                sum++;
             }
         }
-        return ans;
+        int maxi=sum;
+        for(int i=k;i<s.size();i++){
+            if(vowels(s[i-k])){
+                sum--;
+            }
+            if(vowels(s[i])){
+                sum++;
+            }
+            maxi=max(maxi, sum);
+        }
+        return maxi;
     }
 };
